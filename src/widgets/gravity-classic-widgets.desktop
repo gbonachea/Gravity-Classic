@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Gravity Classic Widgets
+Exec=gravity-classic-widgets
+Icon=gravity-classic
+NoDisplay=true
+Terminal=false
