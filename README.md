@@ -7,6 +7,8 @@ el prefijo `gravity-classic` / `GravityClassic`. La estética es clásica (glass
 referencia Windows XP remasterizada); **no se promete coincidencia píxel a píxel** porque
 los recursos originales separados no están disponibles.
 
+<img width="1280" height="720" alt="escritorios-menu-vista" src="https://github.com/user-attachments/assets/4017afba-e487-40b0-aa2d-f59d1d5e8660" />
+
 ## Procesos y responsabilidades
 
 | Ejecutable instalado | Función |
