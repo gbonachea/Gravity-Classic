@@ -1,0 +1,7 @@
+<RCC>
+    <qresource prefix="/gravity-classic">
+        <file alias="wallpaper-classic.png">../../Apariencia/classicpapel/Classic.png</file>
+        <file alias="feather.png">../../Gravity-Classic.png</file>
+        <file alias="photo-frame.svg">photo-frame.svg</file>
+    </qresource>
+</RCC>
