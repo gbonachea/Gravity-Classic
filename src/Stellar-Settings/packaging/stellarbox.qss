@@ -1,0 +1,238 @@
+/* Tema por defecto de Stellarbox Windesktop.
+ *
+ * Los colores se toman de la PALETA activa (Configuración ▸ Apariencia ▸ Tema
+ * de la interfaz: «Oscuro», el predeterminado, o «Claro»), así que esta misma
+ * hoja sirve para ambos temas. La paleta pinta además lo que el QSS no alcanza
+ * (fondo de diálogos y grupos, desplegables, casillas, pestañas…).
+ *
+ * El bloque @stellarbox sólo afecta a las zonas que se pintan con QPainter
+ * (iconos del escritorio y widgets del reloj/sistema/red/discos), que el QSS
+ * no puede alcanzar. Los colores de las barras (cpuColor, memColor…) se dejan
+ * sin definir para conservar sus tonos originales. */
+
+/* @stellarbox {
+     "selectionColor":  "#93ba84",
+     "panelColor":      "#b3262638",
+     "panelTitleColor": "#bec8d2",
+     "iconRadius":      8,
+     "panelRadius":     12,
+     "barRadius":       4,
+     "panelBlur":       14 } */
+
+* {
+    outline: 0;
+}
+
+QToolTip {
+    background: palette(tooltip-base);
+    color: palette(tooltip-text);
+    border: 1px solid palette(mid);
+    border-radius: 6px;
+    padding: 4px 8px;
+}
+
+QLineEdit, QSpinBox, QDoubleSpinBox, QComboBox {
+    background: palette(base);
+    border: 1px solid palette(mid);
+    border-radius: 9px;
+    padding: 6px 10px;
+    color: palette(text);
+    font-size: 13px;
+    selection-background-color: palette(highlight);
+    selection-color: palette(highlighted-text);
+}
+
+QLineEdit:focus, QSpinBox:focus, QDoubleSpinBox:focus, QComboBox:focus {
+    border-color: palette(highlight);
+}
+
+QLineEdit[echoMode="2"] {
+    font-family: "DejaVu Sans Mono";
+    font-style: italic;
+}
+
+QPushButton {
+    background: palette(button);
+    border: 1px solid palette(mid);
+    border-radius: 9px;
+    padding: 7px 14px;
+    color: palette(button-text);
+    font-size: 12px;
+}
+
+QPushButton:hover {
+    background: palette(light);
+    border-color: palette(highlight);
+}
+
+QPushButton:pressed {
+    background: palette(dark);
+}
+
+QPushButton:disabled {
+    color: palette(placeholder-text);
+    background: palette(window);
+}
+
+QListWidget, QListView, QTreeView, QTreeWidget, QTableView {
+    background: palette(base);
+    border: 1px solid palette(mid);
+    border-radius: 10px;
+    color: palette(text);
+    outline: 0;
+}
+
+QListWidget::item, QListView::item, QTreeView::item {
+    padding: 6px 10px;
+    border-radius: 6px;
+    margin: 1px;
+}
+
+QListWidget::item:hover, QListView::item:hover, QTreeView::item:hover {
+    background: palette(light);
+}
+
+QListWidget::item:selected, QListView::item:selected, QTreeView::item:selected {
+    background: palette(highlight);
+    color: palette(highlighted-text);
+}
+
+QScrollBar:vertical {
+    background: palette(window);
+    width: 10px;
+    margin: 0;
+}
+
+QScrollBar::handle:vertical {
+    background: palette(mid);
+    border-radius: 5px;
+    min-height: 30px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background: palette(dark);
+}
+
+QScrollBar:horizontal {
+    background: palette(window);
+    height: 10px;
+    margin: 0;
+}
+
+QScrollBar::handle:horizontal {
+    background: palette(mid);
+    border-radius: 5px;
+    min-width: 30px;
+}
+
+QScrollBar::handle:horizontal:hover {
+    background: palette(dark);
+}
+
+QScrollBar::add-line, QScrollBar::sub-line {
+    height: 0;
+    width: 0;
+}
+
+QScrollBar::add-page, QScrollBar::sub-page {
+    background: transparent;
+}
+
+QMenu, QMenuBar {
+    background: palette(base);
+    color: palette(text);
+    border: 1px solid palette(mid);
+    border-radius: 10px;
+}
+
+QMenu::item {
+    padding: 8px 24px;
+    border-radius: 6px;
+    color: palette(text);
+}
+
+QMenu::item:selected {
+    background: palette(highlight);
+    color: palette(highlighted-text);
+}
+
+QMenu::separator {
+    height: 1px;
+    background: palette(mid);
+    margin: 6px 12px;
+}
+
+QHeaderView::section {
+    background: palette(button);
+    color: palette(button-text);
+    border: 1px solid palette(mid);
+    padding: 6px;
+}
+
+QLabel {
+    color: palette(window-text);
+    background: transparent;
+}
+
+QGroupBox {
+    border: 1px solid palette(mid);
+    border-radius: 8px;
+    margin-top: 12px;
+    padding-top: 8px;
+}
+
+QGroupBox::title {
+    subcontrol-origin: margin;
+    left: 10px;
+    padding: 0 4px;
+    color: palette(window-text);
+}
+
+QCheckBox, QRadioButton {
+    color: palette(window-text);
+}
+
+QTabWidget::pane {
+    border: 1px solid palette(mid);
+    border-radius: 8px;
+}
+
+QTabBar::tab {
+    background: palette(button);
+    color: palette(button-text);
+    border: 1px solid palette(mid);
+    padding: 6px 14px;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+}
+
+QTabBar::tab:selected {
+    background: palette(highlight);
+    color: palette(highlighted-text);
+}
+
+QSlider::groove:horizontal {
+    height: 4px;
+    background: palette(mid);
+    border-radius: 2px;
+}
+
+QSlider::handle:horizontal {
+    background: palette(highlight);
+    width: 14px;
+    margin: -6px 0;
+    border-radius: 7px;
+}
+
+QProgressBar {
+    background: palette(base);
+    border: 1px solid palette(mid);
+    border-radius: 6px;
+    text-align: center;
+    color: palette(text);
+}
+
+QProgressBar::chunk {
+    background: palette(highlight);
+    border-radius: 5px;
+}

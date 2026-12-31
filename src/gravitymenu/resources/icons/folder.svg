@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <defs>
+    <linearGradient id="folder" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFEFA8"/>
+      <stop offset="0.5" stop-color="#F6C94A"/>
+      <stop offset="1" stop-color="#C98F0A"/>
+    </linearGradient>
+  </defs>
+  <path d="M2 7.5h10l2.2 3H30v17.3a1.7 1.7 0 0 1-1.7 1.7H3.7A1.7 1.7 0 0 1 2 27.8Z" fill="url(#folder)" stroke="#8A5E00" stroke-width="1"/>
+  <path d="M2 11h28v2H2Z" fill="#FFD34E" opacity="0.85"/>
+  <path d="M2.8 12.5h26.4l-1.7 15.7H4.5Z" fill="#FFD75C" opacity="0.6"/>
+  <path d="M5 14h22" stroke="#FFF4C2" stroke-width="1" opacity="0.7"/>
+</svg>

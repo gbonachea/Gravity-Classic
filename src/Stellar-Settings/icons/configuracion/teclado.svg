@@ -1,0 +1,28 @@
+<svg clip-rule="evenodd" fill-rule="evenodd" stroke-linejoin="round" stroke-miterlimit="2" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+ <linearGradient id="a" x2="1" gradientTransform="rotate(-90 24 24)" gradientUnits="userSpaceOnUse">
+  <stop stop-color="#4a6fa5" offset="0"/>
+  <stop stop-color="#2b3e57" offset="1"/>
+ </linearGradient>
+ <path d="m39.44 2.332c3.438 0 6.228 2.79 6.228 6.228v30.88c0 3.438-2.79 6.228-6.228 6.228h-30.88c-3.438 0-6.228-2.79-6.228-6.228v-30.88c0-3.438 2.79-6.228 6.228-6.228h30.88z" fill="url(#a)"/>
+ <rect x="7.8" y="14.4" width="32.4" height="19.2" rx="2.6" fill="none" stroke="#eaf2fb" stroke-width="2.2"/>
+ <g fill="#eaf2fb">
+  <rect x="11.4" y="17.8" width="2.7" height="2.7" rx=".6"/>
+  <rect x="15.4" y="17.8" width="2.7" height="2.7" rx=".6"/>
+  <rect x="19.4" y="17.8" width="2.7" height="2.7" rx=".6"/>
+  <rect x="23.4" y="17.8" width="2.7" height="2.7" rx=".6"/>
+  <rect x="27.4" y="17.8" width="2.7" height="2.7" rx=".6"/>
+  <rect x="31.4" y="17.8" width="2.7" height="2.7" rx=".6"/>
+  <rect x="11.4" y="22" width="2.7" height="2.7" rx=".6"/>
+  <rect x="15.4" y="22" width="2.7" height="2.7" rx=".6"/>
+  <rect x="19.4" y="22" width="2.7" height="2.7" rx=".6"/>
+  <rect x="23.4" y="22" width="2.7" height="2.7" rx=".6"/>
+  <rect x="27.4" y="22" width="2.7" height="2.7" rx=".6"/>
+  <rect x="31.4" y="22" width="2.7" height="2.7" rx=".6"/>
+  <rect x="15.4" y="26.2" width="2.7" height="2.7" rx=".6"/>
+  <rect x="19.4" y="26.2" width="2.7" height="2.7" rx=".6"/>
+  <rect x="23.4" y="26.2" width="2.7" height="2.7" rx=".6"/>
+  <rect x="27.4" y="26.2" width="2.7" height="2.7" rx=".6"/>
+ </g>
+ <rect x="11.4" y="26.2" width="2.7" height="2.7" rx=".6" fill="#f2c94c"/>
+ <rect x="31.4" y="26.2" width="2.7" height="2.7" rx=".6" fill="#f2c94c"/>
+</svg>

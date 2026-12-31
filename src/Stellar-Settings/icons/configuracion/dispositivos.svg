@@ -1,0 +1,12 @@
+<svg clip-rule="evenodd" fill-rule="evenodd" stroke-linejoin="round" stroke-miterlimit="2" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+ <linearGradient id="a" x2="1" gradientTransform="rotate(-90 24 24)" gradientUnits="userSpaceOnUse">
+  <stop stop-color="#5a6b7f" offset="0"/>
+  <stop stop-color="#35424f" offset="1"/>
+ </linearGradient>
+ <path d="m39.44 2.332c3.438 0 6.228 2.79 6.228 6.228v30.88c0 3.438-2.79 6.228-6.228 6.228h-30.88c-3.438 0-6.228-2.79-6.228-6.228v-30.88c0-3.438 2.79-6.228 6.228-6.228h30.88z" fill="url(#a)"/>
+ <rect x="10" y="13.5" width="28" height="16" rx="2.4" fill="none" stroke="#eaf2f7" stroke-width="2.4"/>
+ <rect x="21.9" y="29.5" width="4.2" height="3" fill="#eaf2f7"/>
+ <rect x="16" y="32.5" width="16" height="2.5" rx="1.25" fill="#eaf2f7"/>
+ <path d="m16.6 21.5 3.6 3.6" fill="none" stroke="#eaf2f7" stroke-linecap="round" stroke-width="2.2"/>
+ <path d="m20.2 21.5-3.6 3.6" fill="none" stroke="#eaf2f7" stroke-linecap="round" stroke-width="2.2"/>
+</svg>

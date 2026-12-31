@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Gravity Classic Menu
+Name[es]=Menú Gravity Classic
+GenericName=Menú de aplicaciones
+Comment=Menú de inicio clásico del fork Gravity Classic
+Comment[es]=Menú de inicio clásico del fork Gravity Classic
+Exec=gravity-classic-menu --toggle
+Icon=gravity-classic
+Terminal=false
+Categories=System;Utility;
+Keywords=menu;start;inicio;xp;luna;
+StartupNotify=false
+NoDisplay=false

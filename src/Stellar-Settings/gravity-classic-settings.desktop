@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Gravity Classic Settings
+Name[es]=Configuración de Gravity Classic
+Exec=gravity-classic-settings
+Icon=gravity-classic
+Categories=Settings;DesktopSettings;
+Terminal=false

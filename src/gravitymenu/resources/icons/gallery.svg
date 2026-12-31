@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9ED8FF"/>
+      <stop offset="1" stop-color="#3E8DE0"/>
+    </linearGradient>
+    <linearGradient id="frame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFDF2"/>
+      <stop offset="1" stop-color="#D8C89A"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="4" width="28" height="24" rx="2" fill="#6B4D16" opacity="0.35"/>
+  <rect x="2" y="3" width="27" height="24" rx="2" fill="url(#frame)" stroke="#8B7337" stroke-width="1"/>
+  <rect x="5" y="6" width="21" height="16" fill="url(#sky)" stroke="#285E9E" stroke-width="0.8"/>
+  <circle cx="21" cy="10" r="2.6" fill="#FFE45C" stroke="#E0A700" stroke-width="0.6"/>
+  <path d="M5 22 12 12l4.5 6 3-3.8 6.5 7.8Z" fill="#3E8B3A" stroke="#245C21" stroke-width="0.7"/>
+  <path d="M5 20.5 10.5 15 15 20.5Z" fill="#67B95B"/>
+  <rect x="5" y="22" width="21" height="2" fill="#6DAE55"/>
+  <rect x="5" y="24" width="21" height="1.5" fill="#C7B27A"/>
+  <ellipse cx="9" cy="8" rx="3" ry="1" fill="#FFFFFF" opacity="0.4"/>
+</svg>
