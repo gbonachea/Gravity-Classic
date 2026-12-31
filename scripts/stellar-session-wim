@@ -1,0 +1,9 @@
+#!/bin/sh
+# Inicia Gravity Classic con Stellar WiM sin alterar la sesión de labwc.
+export GRAVITY_CLASSIC_COMPOSITOR=stellar-wim
+
+SCRIPT_DIR="$(cd -- "$(dirname -- "$0")" && pwd)"
+if [ -x "${SCRIPT_DIR}/gravity-classic-session-labwc" ]; then
+    exec "${SCRIPT_DIR}/gravity-classic-session-labwc" "$@"
+fi
+exec "${SCRIPT_DIR}/stellar-session-labwc" "$@"

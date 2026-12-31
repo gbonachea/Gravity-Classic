@@ -1,0 +1,69 @@
+#!/bin/sh
+# ==============================================================================
+# Gravity — lanzador de sesión Wayland para KWin (SDDM/GDM)
+# ==============================================================================
+set -u
+
+export XDG_SESSION_TYPE=wayland
+export XDG_CURRENT_DESKTOP=Gravity-Classic:Gravity-Classic
+export XDG_SESSION_DESKTOP=Gravity-Classic
+export XCURSOR_THEME=breeze_cursors
+export XCURSOR_SIZE=24
+
+if command -v gsettings >/dev/null 2>&1; then
+    gsettings set org.gnome.desktop.interface icon-theme 'Gravity-Classic' >/dev/null 2>&1 || true
+    gsettings set org.gnome.desktop.interface cursor-theme 'breeze_cursors' >/dev/null 2>&1 || true
+    gsettings set org.gnome.desktop.interface cursor-size 24 >/dev/null 2>&1 || true
+fi
+
+for ver in 3.0 4.0; do
+    gtk_dir="${XDG_CONFIG_HOME:-$HOME/.config}/gtk-$ver"
+    mkdir -p "$gtk_dir" 2>/dev/null || true
+    if [ -f "$gtk_dir/settings.ini" ] && grep -q '^gtk-icon-theme-name=' "$gtk_dir/settings.ini"; then
+        sed -i 's/^gtk-icon-theme-name=.*/gtk-icon-theme-name=Gravity-Classic/' "$gtk_dir/settings.ini"
+    else
+        printf '[Settings]\ngtk-icon-theme-name=Gravity-Classic\ngtk-cursor-theme-name=breeze_cursors\ngtk-cursor-theme-size=24\n' >> "$gtk_dir/settings.ini"
+    fi
+done
+
+if command -v kwriteconfig6 >/dev/null 2>&1; then
+    kwriteconfig6 --file kdeglobals --group Icons --key Theme Gravity-Classic 2>/dev/null || true
+    kwriteconfig6 --file kcminputrc --group Mouse --key cursorTheme breeze_cursors 2>/dev/null || true
+fi
+
+log_dir="${XDG_STATE_HOME:-$HOME/.local/state}/gravity-classic"
+mkdir -p "$log_dir" 2>/dev/null || true
+exec >>"$log_dir/session-kwin.log" 2>&1
+echo "=== Gravity KWin session $(date -Is) ==="
+
+if command -v stellar-autostart-kwin >/dev/null 2>&1; then
+    stellar-autostart-kwin --configure-only || echo "stellar-autostart-kwin falló; se continúa"
+fi
+
+if command -v kwin_wayland >/dev/null 2>&1; then
+    # kwin_wayland NO procesa ~/.config/autostart (eso lo hace ksmserver en
+    # Plasma). Si lo lanzamos solo, el resultado es una pantalla negra con el
+    # cursor. --exit-with-session arranca la interfaz de Stellar y cierra KWin
+    # cuando esta termina (por ejemplo, al cerrar el panel).
+    # Se prefiere el gravity-classic-ui que acompaña al lanzador (el del paquete) para
+    # no arrancar una copia antigua que haya quedado en ~/.local/bin.
+    script_dir="$(dirname "$0")"
+    ui=""
+    if [ -x "$script_dir/gravity-classic-ui" ]; then
+        ui="$script_dir/gravity-classic-ui"
+    elif [ -x "$script_dir/run-stellar.sh" ]; then
+        ui="$script_dir/run-stellar.sh"
+    elif command -v gravity-classic-ui >/dev/null 2>&1; then
+        ui="$(command -v gravity-classic-ui)"
+    fi
+
+    if [ -n "$ui" ]; then
+        exec kwin_wayland --xwayland --exit-with-session "$ui" "$@"
+    fi
+
+    echo "No se encontró gravity-classic-ui; se inicia KWin sin interfaz" >&2
+    exec kwin_wayland --xwayland "$@"
+fi
+
+echo "No se encontró KWin Wayland (kwin_wayland)"
+exit 1

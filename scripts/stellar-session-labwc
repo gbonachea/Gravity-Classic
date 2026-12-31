@@ -1,0 +1,36 @@
+#!/bin/sh
+# ==============================================================================
+# Gravity — lanzador de sesión Wayland para labwc (SDDM/GDM)
+# ==============================================================================
+set -u
+
+case "${GRAVITY_CLASSIC_COMPOSITOR:-labwc}" in
+    labwc|stellar-wim) compositor="${GRAVITY_CLASSIC_COMPOSITOR:-labwc}" ;;
+    *) echo "Compositor no admitido: $GRAVITY_CLASSIC_COMPOSITOR" >&2; exit 1 ;;
+esac
+export GRAVITY_CLASSIC_COMPOSITOR="$compositor"
+export XDG_SESSION_TYPE=wayland
+export XDG_CURRENT_DESKTOP=Gravity-Classic
+export XDG_SESSION_DESKTOP=Gravity-Classic
+export XCURSOR_THEME=breeze_cursors
+export XCURSOR_SIZE=24
+
+if [ "$compositor" = stellar-wim ]; then
+    export STELLAR_WIM_IPC_SOCKET="${STELLAR_WIM_IPC_SOCKET:-${XDG_RUNTIME_DIR:?}/gravity-classic-wim-$$.sock}"
+fi
+
+log_dir="${XDG_STATE_HOME:-$HOME/.local/state}/gravity-classic"
+mkdir -p "$log_dir" 2>/dev/null || true
+exec >>"$log_dir/session-labwc.log" 2>&1
+echo "=== Gravity Classic $compositor session $(date -Is) ==="
+
+if command -v gravity-classic-autostart >/dev/null 2>&1; then
+    gravity-classic-autostart --configure-only || echo "gravity-classic-autostart falló; se continúa"
+fi
+
+if command -v "$compositor" >/dev/null 2>&1; then
+    exec "$compositor" -C "${XDG_CONFIG_HOME:-$HOME/.config}/gravity-classic/$compositor" "$@"
+fi
+
+echo "No se encontró el compositor $compositor"
+exit 1

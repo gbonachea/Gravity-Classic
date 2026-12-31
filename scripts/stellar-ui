@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Punto de entrada único de la sesión Gravity Classic.
+# Redirige a gravity-classic-run, que resuelve los binarios del fork.
+set -euo pipefail
+
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+if [[ -x "${SCRIPT_DIR}/gravity-classic-run" ]]; then
+    exec "${SCRIPT_DIR}/gravity-classic-run" "$@"
+fi
+exec "${SCRIPT_DIR}/run-stellar.sh" "$@"

@@ -1,0 +1,6 @@
+    PID COMMAND           RSS COMMAND
+  44428 gravity-classic 78236 /home/gus/Downloads/Proyect/Stellar/Gravity Classic/build/deb/gravity-classic/usr/bin/gravity-classic-background
+  44429 gravity-classic 110148 /home/gus/Downloads/Proyect/Stellar/Gravity Classic/build/deb/gravity-classic/usr/bin/gravity-classic-menu --daemon
+  44430 gravity-classic 27324 /home/gus/Downloads/Proyect/Stellar/Gravity Classic/build/deb/gravity-classic/usr/bin/gravity-classic-notifications
+  44431 gravity-classic 73960 /home/gus/Downloads/Proyect/Stellar/Gravity Classic/build/deb/gravity-classic/usr/bin/gravity-classic-widgets
+  44432 gravity-classic 67208 /home/gus/Downloads/Proyect/Stellar/Gravity Classic/build/deb/gravity-classic/usr/bin/gravity-classic-panel
